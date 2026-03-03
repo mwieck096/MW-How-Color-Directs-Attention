@@ -1,0 +1,598 @@
+:root {
+    --bg-primary: #0F0F12;
+    --bg-secondary: #1C1C21;
+    --text-primary: #E6E6E3;
+    --text-secondary: #B0B0AF;
+    --text-accent: #8B1E24;
+    --border-color: #2C2C32;
+    --nav-height: 90px;
+    --sidebar-width: 250px;
+    --transition-speed: 0.3s;
+    --section-padding: 160px 40px;
+    --container-width: 1400px;
+    --font-heading: 'Crimson Pro', serif;
+    --font-body: 'Inter', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    overflow-x: hidden;
+    transition: filter var(--transition-speed);
+}
+
+body.grayscale {
+    filter: grayscale(100%);
+}
+
+#main-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: var(--nav-height);
+    background: rgba(15, 15, 18, 0.95);
+    border-bottom: 1px solid var(--border-color);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    backdrop-filter: blur(10px);
+}
+
+.nav-container {
+    width: 100%;
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding: 0 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-title {
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    color: var(--text-accent);
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 35px;
+}
+
+.nav-links li a {
+    text-decoration: none;
+    color: var(--text-secondary);
+    font-size: 0.7rem;
+    font-weight: 500;
+    transition: color 0.1s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.nav-links li a:hover {
+    color: var(--text-accent);
+}
+
+.nav-controls {
+    display: flex;
+    align-items: center;
+    margin-left: 60px;
+}
+
+#grayscale-toggle {
+    background: transparent;
+    border: 1px solid var(--text-accent);
+    color: var(--text-accent);
+    padding: 6px 15px;
+    font-size: 0.7rem;
+    cursor: pointer;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    transition: all 0.2s ease;
+}
+
+#grayscale-toggle:hover {
+    background: var(--text-accent);
+    color: white;
+}
+
+main {
+    margin-top: var(--nav-height);
+}
+
+.section-content {
+    padding: var(--section-padding);
+    max-width: var(--container-width);
+    margin: 0 auto;
+    width: 100%;
+}
+
+.alternate-bg {
+    background-color: var(--bg-secondary);
+    max-width: none;
+    padding-left: 0;
+    padding-right: 0;
+}
+
+.alternate-bg>div {
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding: 0 50px;
+}
+
+.text-container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+h1.thesis-title {
+    font-family: var(--font-heading);
+    font-size: 3.5rem;
+    font-weight: 400;
+    line-height: 1.1;
+    margin-bottom: 50px;
+    text-align: center;
+    color: var(--text-accent);
+}
+
+h2 {
+    font-size: 2rem;
+    font-weight: 600;
+    margin-bottom: 30px;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+}
+
+h3 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+    margin-top: 40px;
+}
+
+p {
+    margin-bottom: 35px;
+    font-size: 1.15rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+}
+
+p.academic-lead {
+    font-size: 1.5rem;
+    color: var(--text-primary);
+    line-height: 1.4;
+    border-left: 3px solid var(--text-accent);
+    padding-left: 30px;
+}
+
+.thesis-body p {
+    font-size: 1rem;
+}
+
+/* Poster Analysis Component */
+.poster-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 160px;
+    margin-top: 80px;
+}
+
+.poster-item {
+    display: grid;
+    grid-template-columns: 450px 1fr;
+    gap: 60px;
+    align-items: start;
+}
+
+.poster-visual {
+    position: relative;
+    width: 100%;
+}
+
+.poster-img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border: 1px solid var(--border-color);
+}
+
+.palette-bar {
+    display: flex;
+    width: 100%;
+    height: 60px;
+    margin-top: 20px;
+}
+
+.palette-block {
+    flex: 1;
+    height: 100%;
+}
+
+.poster-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.poster-title {
+    font-size: 2.5rem;
+    font-family: var(--font-heading);
+    margin-bottom: 10px;
+}
+
+.poster-meta {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 30px;
+    padding: 15px 0;
+    border-top: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-secondary);
+}
+
+.meta-item b {
+    color: var(--text-accent);
+}
+
+.analysis-structured {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    font-size: 1rem;
+}
+
+.analysis-item h4 {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-bottom: 12px;
+    color: var(--text-accent);
+}
+
+.analysis-item p {
+    margin-bottom: 0;
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+/* Game Module */
+.game-column {
+    display: flex;
+    flex-direction: column;
+    gap: 120px;
+}
+
+.game-title {
+    margin-bottom: 40px;
+    border-bottom: 2px solid var(--text-accent);
+    padding-bottom: 15px;
+    display: inline-block;
+}
+
+.game-visual-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 60px;
+}
+
+.screenshot-container {
+    display: flex;
+    flex-direction: column;
+}
+
+.screenshot-img {
+    width: 100%;
+    aspect-ratio: 16/9;
+    object-fit: cover;
+    border: 1px solid var(--border-color);
+}
+
+.small-palette {
+    display: flex;
+    height: 25px;
+    margin-top: 10px;
+}
+
+.small-meta {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    margin-top: 5px;
+    color: var(--text-secondary);
+}
+
+/* Comparison Grid */
+.comparison-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin-top: 40px;
+}
+
+.comparison-controls {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.control-btn {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    padding: 8px 16px;
+    font-size: 0.75rem;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    transition: all 0.2s;
+}
+
+.control-btn:hover,
+.control-btn.active {
+    background: var(--text-accent);
+    color: white;
+    border-color: var(--text-accent);
+}
+
+/* Bibliography */
+.bib-category {
+    margin-bottom: 60px;
+}
+
+.bib-category h3 {
+    font-size: 1.1rem;
+    color: var(--text-accent);
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 10px;
+    margin-bottom: 25px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.citation-list {
+    list-style: none;
+}
+
+.citation-list li {
+    margin-bottom: 15px;
+    padding-left: 30px;
+    text-indent: -30px;
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+/* Analysis Synthesis */
+.analysis-synthesis {
+    margin-top: 100px;
+    padding-top: 80px;
+    border-top: 2px solid var(--border-color);
+}
+
+.synthesis-header {
+    margin-bottom: 60px;
+    text-align: center;
+}
+
+.trends-comparison-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    margin-bottom: 80px;
+}
+
+.trend-block h4 {
+    color: var(--text-accent);
+    margin-bottom: 25px;
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+}
+
+.trend-list {
+    list-style: none;
+    margin-bottom: 30px;
+}
+
+.trend-list li {
+    position: relative;
+    padding-left: 20px;
+    margin-bottom: 12px;
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+}
+
+.trend-list li::before {
+    content: "—";
+    position: absolute;
+    left: 0;
+    color: var(--text-accent);
+}
+
+.pattern-box {
+    background: rgba(139, 30, 36, 0.05);
+    padding: 30px;
+    border: 1px solid rgba(139, 30, 36, 0.2);
+    margin-bottom: 30px;
+}
+
+.pattern-box h5 {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 15px;
+    color: var(--text-accent);
+}
+
+.pattern-box p {
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+    color: var(--text-primary);
+}
+
+.small-academic {
+    font-size: 0.85rem;
+    font-style: italic;
+    line-height: 1.6;
+}
+
+.theory-connection-block {
+    background: var(--bg-primary);
+    padding: 60px;
+    margin-bottom: 80px;
+    border: 1px solid var(--border-color);
+}
+
+.theory-connection-block h4 {
+    margin-bottom: 30px;
+    text-transform: uppercase;
+    font-size: 1.1rem;
+    letter-spacing: 0.05em;
+}
+
+.theory-list {
+    list-style: none;
+}
+
+.theory-list li {
+    margin-bottom: 20px;
+    font-size: 1.05rem;
+}
+
+.core-insight-panel {
+    border: 2px solid var(--text-accent);
+    padding: 60px;
+    text-align: center;
+}
+
+.core-insight-panel h3 {
+    margin-top: 0;
+    color: var(--text-accent);
+}
+
+.thesis-reinforcement {
+    margin-top: 40px;
+    font-size: 1.4rem;
+    color: var(--text-primary);
+    border-top: 1px solid var(--border-color);
+    padding-top: 30px;
+}
+
+/* Trend Visualization */
+.trend-visualization-block {
+    margin: 80px 0;
+    padding: 60px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+}
+
+.chart-container {
+    height: 400px;
+    width: 100%;
+    margin-top: 40px;
+}
+
+.methodology-block {
+    margin-top: 100px;
+    padding: 40px;
+    background: rgba(44, 44, 50, 0.3);
+    border-top: 1px solid var(--text-accent);
+}
+
+.methodology-block h4 {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 20px;
+}
+
+/* Footer */
+.main-footer {
+    padding: 60px 0;
+    text-align: center;
+    border-top: 1px solid var(--border-color);
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+/* AI Analysis Queries */
+.ai-query-container {
+    margin-top: 80px;
+    display: flex;
+    flex-direction: column;
+    gap: 60px;
+}
+
+.ai-query-block {
+    border-left: 1px solid var(--border-color);
+    padding-left: 40px;
+    transition: all 0.4s ease;
+}
+
+.ai-query-block:hover {
+    border-left-color: var(--text-accent);
+    padding-left: 45px;
+}
+
+.query-header {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--text-accent);
+    margin-bottom: 20px;
+    font-family: var(--font-body);
+    font-weight: 600;
+}
+
+.query-response {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: var(--text-primary);
+    margin-bottom: 0;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .poster-item {
+        grid-template-columns: 1fr;
+    }
+
+    .game-visual-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ai-query-block {
+        padding-left: 30px;
+    }
+}
+
+@media (max-width: 768px) {
+    .nav-links {
+        display: none;
+    }
+
+    h1.thesis-title {
+        font-size: 2.5rem;
+    }
+
+    .section-content {
+        padding: 60px 20px;
+    }
+}
